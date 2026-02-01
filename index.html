@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Istanbul Guide | Экономное путешествие по Стамбулу</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E31E25;
+            --primary-dark: #B91C22;
+            --secondary: #2D3748;
+            --accent: #F6AD55;
+            --light: #F7FAFC;
+            --dark: #1A202C;
+            --success: #38A169;
+            --warning: #D69E2E;
+            --info: #3182CE;
+            --gray-100: #F7FAFC;
+            --gray-200: #EDF2F7;
+            --gray-300: #E2E8F0;
+            --gray-400: #CBD5E0;
+            --gray-500: #A0AEC0;
+            --gray-600: #718096;
+            --gray-700: #4A5568;
+            --gray-800: #2D3748;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, rgba(26, 32, 44, 0.95) 0%, rgba(45, 55, 72, 0.95) 100%);
+            backdrop-filter: blur(10px);
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 32, 44, 0.8), rgba(26, 32, 44, 0.9)), 
+                        url('https://images.unsplash.com/photo-1527838832700-5059252407fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 160px 0 100px;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--gray-300);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        .date-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            box-shadow: var(--shadow);
+        }
+        
+        /* Main Content */
+        main {
+            padding-top: 2rem;
+            position: relative;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .sidebar-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .hotel-card {
+            background: linear-gradient(135deg, var(--secondary), var(--dark));
+            color: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .hotel-card h3 {
+            color: white;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Main Content Area */
+        .content-area {
+            min-height: 100vh;
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gray-200);
+        }
+        
+        .day-badge {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--gray-100);
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+        
+        .time {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Tags & Badges */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0.4rem 0.8rem;
+            background: var(--gray-200);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price-tag {
+            background: linear-gradient(135deg, var(--success), #2F855A);
+            color: white;
+        }
+        
+        .transport-tag {
+            background: linear-gradient(135deg, var(--info), #2B6CB0);
+            color: white;
+        }
+        
+        .food-tag {
+            background: linear-gradient(135deg, var(--warning), #B7791F);
+            color: white;
+        }
+        
+        /* Converter */
+        .converter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .currency-card {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid var(--gray-200);
+            transition: var(--transition);
+        }
+        
+        .currency-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .currency-flag {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .currency-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 1rem 0;
+            transition: var(--transition);
+        }
+        
+        .currency-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(227, 30, 37, 0.1);
+        }
+        
+        /* Transport */
+        .transport-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .transport-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--gray-100);
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+        
+        .transport-item:hover {
+            background: white;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .transport-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            min-width: 50px;
+        }
+        
+        /* Food */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .food-item {
+            background: white;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+        }
+        
+        .food-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .food-image {
+            height: 150px;
+            background: linear-gradient(135deg, var(--gray-300), var(--gray-400));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--gray-600);
+        }
+        
+        .food-content {
+            padding: 1.5rem;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(227, 30, 37, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(227, 30, 37, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--gray-200);
+            padding-bottom: 1rem;
+        }
+        
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            font-weight: 600;
+            color: var(--gray-600);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1.2rem;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark), var(--secondary));
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray-400);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                padding: 0.8rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 140px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .converter-grid,
+            .transport-grid,
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Utilities */
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mt-4 { margin-top: 2rem; }
+        
+        .text-center { text-align: center; }
+        .text-primary { color: var(--primary); }
+        .text-accent { color: var(--accent); }
+        
+        .icon-sm { font-size: 1rem; }
+        .icon-md { font-size: 1.5rem; }
+        .icon-lg { font-size: 2rem; }
+        
+        /* Map Link */
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .map-link:hover {
+            color: var(--primary-dark);
+        }
+        
+        /* Warning & Tips */
+        .note {
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            margin: 1rem 0;
+            border-left: 4px solid;
+        }
+        
+        .note.warning {
+            background: #FEF3C7;
+            border-left-color: var(--warning);
+            color: #92400E;
+        }
+        
+        .note.tip {
+            background: #D1FAE5;
+            border-left-color: var(--success);
+            color: #065F46;
+        }
+        
+        .note.info {
+            background: #DBEAFE;
+            border-left-color: var(--info);
+            color: #1E40AF;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-mosque logo-icon"></i>
+                <span>Istanbul Guide</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active"><i class="fas fa-home icon-sm"></i> Главная</a></li>
+                <li><a href="#itinerary"><i class="fas fa-route icon-sm"></i> Маршрут</a></li>
+                <li><a href="#transport"><i class="fas fa-subway icon-sm"></i> Транспорт</a></li>
+                <li><a href="#food"><i class="fas fa-utensils icon-sm"></i> Питание</a></li>
+                <li><a href="#converter"><i class="fas fa-calculator icon-sm"></i> Конвертер</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Путеводитель по Стамбулу</h1>
+            <p class="hero-subtitle">
+                Идеальный маршрут на 7 дней для экономных путешественников. Все основные достопримечательности, 
+                проверенные места для бюджетного питания и полезные советы.
+            </p>
+            <div class="date-badge">
+                <i class="fas fa-calendar-alt"></i> 13-19 февраля 2026
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Dashboard Layout -->
+        <div class="dashboard">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Hotel Info -->
+                <div class="hotel-card">
+                    <h3><i class="fas fa-hotel"></i> Ваш отель</h3>
+                    <p class="mb-2"><strong>Gloria Suites Old City</strong></p>
+                    <p class="mb-2" style="font-size: 0.9rem; color: var(--gray-300);">
+                        <i class="fas fa-map-marker-alt"></i> Фатих, Стамбул
+                    </p>
+                    <a href="https://maps.google.com/?q=Gloria+Suites+Old+City+Istanbul" target="_blank" class="btn btn-outline" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-map-marked-alt"></i> Открыть на карте
+                    </a>
+                </div>
+
+                <!-- Weather Widget -->
+                <div class="sidebar-card">
+                    <h3 class="mb-3"><i class="fas fa-cloud-sun"></i> Погода</h3>
+                    <div class="weather-widget">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                            <div>
+                                <div class="text-primary" style="font-size: 2rem; font-weight: bold;">+9°C</div>
+                                <div style="color: var(--gray-600); font-size: 0.9rem;">Февраль 2026</div>
+                            </div>
+                            <div style="font-size: 3rem;">⛅</div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem;">
+                            <div style="background: var(--gray-100); padding: 0.5rem; border-radius: var(--radius-sm); text-align: center;">
+                                <div style="font-size: 0.8rem; color: var(--gray-600);">Ветер</div>
+                                <div style="font-weight: 600;">15 км/ч</div>
+                            </div>
+                            <div style="background: var(--gray-100); padding: 0.5rem; border-radius: var(--radius-sm); text-align: center;">
+                                <div style="font-size: 0.8rem; color: var(--gray-600);">Влажность</div>
+                                <div style="font-weight: 600;">75%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div class="sidebar-card">
+                    <h3 class="mb-3"><i class="fas fa-compass"></i> Быстрый доступ</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                        <a href="#day1" class="btn btn-outline" style="justify-content: start;">
+                            <i class="fas fa-1"></i> День 1: Прилет
+                        </a>
+                        <a href="#day2" class="btn btn-outline" style="justify-content: start;">
+                            <i class="fas fa-2"></i> День 2: Султанахмет
+                        </a>
+                        <a href="#day3" class="btn btn-outline" style="justify-content: start;">
+                            <i class="fas fa-3"></i> День 3: Базары
+                        </a>
+                        <a href="#transport" class="btn btn-outline" style="justify-content: start;">
+                            <i class="fas fa-subway"></i> Транспорт
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="content-area">
+                <!-- Tabs Navigation -->
+                <div class="tabs" id="mainTabs">
+                    <button class="tab-btn active" data-tab="itinerary">
+                        <i class="fas fa-calendar-day"></i> Маршрут
+                    </button>
+                    <button class="tab-btn" data-tab="transport">
+                        <i class="fas fa-train"></i> Транспорт
+                    </button>
+                    <button class="tab-btn" data-tab="converter">
+                        <i class="fas fa-money-bill-wave"></i> Конвертер
+                    </button>
+                    <button class="tab-btn" data-tab="food">
+                        <i class="fas fa-utensils"></i> Питание
+                    </button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div id="tabContents">
+                    <!-- Itinerary Tab -->
+                    <div class="tab-content active" id="itinerary">
+                        <!-- Day 1 -->
+                        <div class="card" id="day1">
+                            <div class="card-header">
+                                <div>
+                                    <h2>День 1: Пятница, 13.02</h2>
+                                    <p class="text-primary">Прилет и заселение</p>
+                                </div>
+                                <div class="day-badge">1</div>
+                            </div>
+                            
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-plane-departure"></i> 09:10 - 14:50
+                                    </div>
+                                    <p>Вылет из Минска, прилет в Стамбул (аэропорт SAW)</p>
+                                    <div class="tag price-tag">
+                                        <i class="fas fa-tag"></i> Перелет
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-bus"></i> 15:50 - 17:30
+                                    </div>
+                                    <p>Трансфер в отель: Havabus до Таксим → метро M2 до Vezneciler</p>
+                                    <div class="tag transport-tag">
+                                        <i class="fas fa-subway"></i> ~90 TL
+                                    </div>
+                                    <a href="https://maps.app.goo.gl/route" target="_blank" class="map-link">
+                                        <i class="fas fa-map-marked-alt"></i> Маршрут на карте
+                                    </a>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-hotel"></i> 17:30 - 18:00
+                                    </div>
+                                    <p>Заселение в отель Gloria Suites Old City</p>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-utensils"></i> 18:00 - 19:00
+                                    </div>
+                                    <p>Ужин: McDonald's или местная пекарня</p>
+                                    <div class="tag food-tag">
+                                        <i class="fas fa-utensil-spoon"></i> ~50-100 TL
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-walking"></i> 19:00 - 22:00
+                                    </div>
+                                    <p>Вечерняя прогулка к Голубой мечети и площади Султанахмет</p>
+                                    <a href="https://maps.google.com/?q=Sultanahmet+Istanbul" target="_blank" class="map-link">
+                                        <i class="fas fa-map-marked-alt"></i> Открыть на карте
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Day 2 -->
+                        <div class="card" id="day2">
+                            <div class="card-header">
+                                <div>
+                                    <h2>День 2: Суббота, 14.02</h2>
+                                    <p class="text-primary">Классический Султанахмет</p>
+                                </div>
+                                <div class="day-badge">2</div>
+                            </div>
+                            
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-coffee"></i> Завтрак
+                                    </div>
+                                    <p>Пекарня на улице Divan Yolu: симит (бублик) + чай</p>
+                                    <div class="tag food-tag">
+                                        <i class="fas fa-bread-slice"></i> ~15-30 TL
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-monument"></i> 09:00 - 13:00
+                                    </div>
+                                    <p><strong>Голубая мечеть</strong> (бесплатно) → <strong>Айя-София</strong> (бесплатно)</p>
+                                    <a href="https://maps.google.com/?q=Sultanahmet+Meydanı+Istanbul" target="_blank" class="map-link">
+                                        <i class="fas fa-map-marked-alt"></i> Маршрут на карте
+                                    </a>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-utensils"></i> Обед
+                                    </div>
+                                    <p>Столовая "Sultanahmet Dönercisi"</p>
+                                    <div class="tag food-tag">
+                                        <i class="fas fa-drumstick-bite"></i> ~80-120 TL
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-landmark"></i> 14:00 - 18:00
+                                    </div>
+                                    <p><strong>Цистерна Базилика</strong> (450 TL) → парк Гюльхане → Эминёню</p>
+                                    <div class="tag price-tag">
+                                        <i class="fas fa-ticket-alt"></i> 450 TL / Museum Pass: 850 TL
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="note tip">
+                                <i class="fas fa-lightbulb"></i> <strong>Совет:</strong> Это пеший день - все достопримечательности в шаговой доступности от отеля.
+                            </div>
+                        </div>
+
+                        <!-- Day 3 -->
+                        <div class="card" id="day3">
+                            <div class="card-header">
+                                <div>
+                                    <h2>День 3: Воскресенье, 15.02</h2>
+                                    <p class="text-primary">Базары и Бейоглу</p>
+                                </div>
+                                <div class="day-badge">3</div>
+                            </div>
+                            
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-store"></i> 09:30 - 11:30
+                                    </div>
+                                    <p><strong>Гранд-Базар</strong> (открывается в 10:00)</p>
+                                    <a href="https://maps.google.com/?q=Grand+Bazaar+Istanbul" target="_blank" class="map-link">
+                                        <i class="fas fa-map-marked-alt"></i> Открыть на карте
+                                    </a>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-mosque"></i> 11:30 - 13:00
+                                    </div>
+                                    <p>Мечеть Сулеймание (бесплатно, лучший вид на город)</p>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-subway"></i> 14:00 - 15:00
+                                    </div>
+                                    <p>Пешком к Египетскому базару → фуникулер Tünel до Бейоглу</p>
+                                    <div class="tag transport-tag">
+                                        <i class="fas fa-train"></i> ~15 TL
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="time">
+                                        <i class="fas fa-walking"></i> 15:00 - 19:00
+                                    </div>
+                                    <p>Прогулка по Истикляль, площадь Таксим, район Чукурджума</p>
+                                </div>
+                            </div>
+                            
+                            <div class="note info">
+                                <i class="fas fa-info-circle"></i> <strong>Питание:</strong> Обед в столовой при мечети Сулеймание (60-100 TL), ужин в кафе на боковых улочках от Истикляль.
+                            </div>
+                        </div>
+
+                        <!-- More Days Button -->
+                        <div class="card text-center">
+                            <h3 class="mb-2">Полный маршрут на 7 дней</h3>
+                            <p class="mb-3">Дни 4-7 содержат посещение азиатской стороны, круиз по Босфору и многое другое</p>
+                            <button class="btn" id="showAllDays">
+                                <i class="fas fa-calendar-alt"></i> Показать все дни
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Transport Tab -->
+                    <div class="tab-content" id="transport">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2><i class="fas fa-subway"></i> Транспорт в Стамбуле</h2>
+                            </div>
+                            
+                            <h3 class="mb-2"><i class="fas fa-ticket-alt"></i> Istanbulkart</h3>
+                            <p class="mb-3">Пополняемая карта для всего общественного транспорта. Одна карта на всех (проходите по очереди). Экономия до 50%.</p>
+                            
+                            <div class="transport-grid">
+                                <div class="transport-item">
+                                    <div class="transport-icon">
+                                        <i class="fas fa-tram"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Трамвай T1</h4>
+                                        <p>Основная линия через все ключевые точки</p>
+                                        <div class="tag price-tag">9.90 TL</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="transport-item">
+                                    <div class="transport-icon">
+                                        <i class="fas fa-ship"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Паромы</h4>
+                                        <p>Самый живописный транспорт</p>
+                                        <div class="tag price-tag">15-25 TL</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="transport-item">
+                                    <div class="transport-icon">
+                                        <i class="fas fa-train"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Метро</h4>
+                                        <p>Быстрое перемещение по городу</p>
+                                        <div class="tag price-tag">9.90 TL</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="note tip mt-3">
+                                <i class="fas fa-child"></i> <strong>С ребенком 8 лет:</strong> Дети до 6 лет бесплатно. Для ребенка 8 лет можно использовать вашу карту или купить отдельную. В час пик (8:00-9:30, 17:30-19:30) будьте осторожны в толпе.
+                            </div>
+                            
+                            <h3 class="mt-4 mb-2">Стоимость проезда с Istanbulkart</h3>
+                            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                                <thead>
+                                    <tr style="background: var(--gray-100);">
+                                        <th style="padding: 1rem; text-align: left;">Транспорт</th>
+                                        <th style="padding: 1rem; text-align: center;">Первая поездка</th>
+                                        <th style="padding: 1rem; text-align: center;">Детский (8 лет)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid var(--gray-200);">
+                                        <td style="padding: 1rem;">Трамвай T1</td>
+                                        <td style="padding: 1rem; text-align: center; font-weight: 600;">9.90 TL</td>
+                                        <td style="padding: 1rem; text-align: center;">3.47 TL</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--gray-200);">
+                                        <td style="padding: 1rem;">Паром (короткий)</td>
+                                        <td style="padding: 1rem; text-align: center; font-weight: 600;">15.00 TL</td>
+                                        <td style="padding: 1rem; text-align: center;">5.50 TL</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 1rem;">Автобус/Метро</td>
+                                        <td style="padding: 1rem; text-align: center; font-weight: 600;">9.90 TL</td>
+                                        <td style="padding: 1rem; text-align: center;">3.47 TL</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Converter Tab -->
+                    <div class="tab-content" id="converter">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2><i class="fas fa-calculator"></i> Конвертер валют</h2>
+                            </div>
+                            
+                            <p class="mb-3">Актуальный курс на февраль 2026 (примерный): 1 TL ≈ 10.5 BYN | 1 EUR ≈ 35 TL | 1 USD ≈ 32 TL</p>
+                            
+                            <div style="text-align: center; margin-bottom: 2rem;">
+                                <input type="number" id="amountInput" class="currency-input" placeholder="Введите сумму" value="100" style="max-width: 300px;">
+                                <button class="btn mt-2" id="convertBtn">
+                                    <i class="fas fa-sync-alt"></i> Конвертировать
+                                </button>
+                            </div>
+                            
+                            <div class="converter-grid">
+                                <div class="currency-card">
+                                    <div class="currency-flag">🇹🇷</div>
+                                    <h3>Турецкая лира</h3>
+                                    <div id="tlValue" style="font-size: 1.8rem; font-weight: bold; color: var(--primary);">100</div>
+                                    <input type="number" id="tlInput" class="currency-input" value="100">
+                                </div>
+                                
+                                <div class="currency-card">
+                                    <div class="currency-flag">🇧🇾</div>
+                                    <h3>Белорусский рубль</h3>
+                                    <div id="bynValue" style="font-size: 1.8rem; font-weight: bold; color: var(--primary);">1050</div>
+                                    <input type="number" id="bynInput" class="currency-input" value="1050">
+                                </div>
+                                
+                                <div class="currency-card">
+                                    <div class="currency-flag">🇪🇺</div>
+                                    <h3>Евро</h3>
+                                    <div id="eurValue" style="font-size: 1.8rem; font-weight: bold; color: var(--primary);">2.86</div>
+                                    <input type="number" id="eurInput" class="currency-input" value="2.86">
+                                </div>
+                                
+                                <div class="currency-card">
+                                    <div class="currency-flag">🇺🇸</div>
+                                    <h3>Доллар</h3>
+                                    <div id="usdValue" style="font-size: 1.8rem; font-weight: bold; color: var(--primary);">3.13</div>
+                                    <input type="number" id="usdInput" class="currency-input" value="3.13">
+                                </div>
+                            </div>
+                            
+                            <div class="note tip mt-3">
+                                <i class="fas fa-lightbulb"></i> <strong>Совет:</strong> Меняйте деньги в обменниках в центре города (не в аэропорту). Ищите вывески "Döviz" или "Exchange".
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Food Tab -->
+                    <div class="tab-content" id="food">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2><i class="fas fa-utensils"></i> Бюджетное питание</h2>
+                            </div>
+                            
+                            <div class="food-grid">
+                                <div class="food-item">
+                                    <div class="food-image">
+                                        <i class="fas fa-hamburger"></i>
+                                    </div>
+                                    <div class="food-content">
+                                        <h3>Уличная еда</h3>
+                                        <ul style="list-style: none; padding: 0;">
+                                            <li class="mb-1">• Симит (бублик) - <strong>5-10 TL</strong></li>
+                                            <li class="mb-1">• Балык-экмек - <strong>50-80 TL</strong></li>
+                                            <li class="mb-1">• Мидье долма - <strong>10-15 TL</strong></li>
+                                            <li>• Каштаны - <strong>20-30 TL</strong></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="food-item">
+                                    <div class="food-image">
+                                        <i class="fas fa-pizza-slice"></i>
+                                    </div>
+                                    <div class="food-content">
+                                        <h3>Фаст-фуд</h3>
+                                        <ul style="list-style: none; padding: 0;">
+                                            <li class="mb-1">• Дёнер-кебаб - <strong>60-100 TL</strong></li>
+                                            <li class="mb-1">• Лахмаджун - <strong>40-70 TL</strong></li>
+                                            <li class="mb-1">• Пиде - <strong>80-150 TL</strong></li>
+                                            <li>• Кёфте - <strong>100-150 TL</strong></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="food-item">
+                                    <div class="food-image">
+                                        <i class="fas fa-coffee"></i>
+                                    </div>
+                                    <div class="food-content">
+                                        <h3>Напитки</h3>
+                                        <ul style="list-style: none; padding: 0;">
+                                            <li class="mb-1">• Чай - <strong>10-20 TL</strong></li>
+                                            <li class="mb-1">• Турецкий кофе - <strong>30-50 TL</strong></li>
+                                            <li class="mb-1">• Айран - <strong>15-25 TL</strong></li>
+                                            <li>• Свежий сок - <strong>40-60 TL</strong></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="mt-4 mb-2"><i class="fas fa-map-marker-alt"></i> Рекомендуемые места</h3>
+                            
+                            <div class="timeline mt-3">
+                                <div class="timeline-item">
+                                    <h4>Sultanahmet Dönercisi</h4>
+                                    <p class="mb-1">Возле мечети Султанахмет, лучший дёнер в историческом центре</p>
+                                    <div class="tag food-tag">80-120 TL</div>
+                                    <a href="https://maps.google.com/?q=Sultanahmet+Dönercisi+Istanbul" target="_blank" class="map-link">
+                                        <i class="fas fa-map-marked-alt"></i> На карте
+                                    </a>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <h4>Столовая при мечети Сулеймание</h4>
+                                    <p class="mb-1">Аутентично, дешево и с прекрасным видом</p>
+                                    <div class="tag food-tag">60-100 TL</div>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <h4>Bereket Döner</h4>
+                                    <p class="mb-1">Район Аксарай, огромные порции</p>
+                                    <div class="tag food-tag">70-100 TL</div>
+                                    <a href="https://maps.google.com/?q=Bereket+Döner+Aksaray+Istanbul" target="_blank" class="map-link">
+                                        <i class="fas fa-map-marked-alt"></i> На карте
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Экстренные номера:</p>
+                    <p><i class="fas fa-phone"></i> Полиция: 155</p>
+                    <p><i class="fas fa-ambulance"></i> Скорая: 112</p>
+                    <p><i class="fas fa-fire"></i> Пожарная: 110</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Полезные ссылки</h3>
+                    <p><a href="https://www.istanbulkart.istanbul/" target="_blank" style="color: white;"><i class="fas fa-external-link-alt"></i> Istanbulkart</a></p>
+                    <p><a href="https://sehirhatlari.istanbul/" target="_blank" style="color: white;"><i class="fas fa-ship"></i> Паромы</a></p>
+                    <p><a href="https://www.muze.gov.tr/" target="_blank" style="color: white;"><i class="fas fa-landmark"></i> Музеи Турции</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Советы</h3>
+                    <p><i class="fas fa-shoe-prints"></i> Удобная обувь</p>
+                    <p><i class="fas fa-umbrella"></i> Зонт и дождевик</p>
+                    <p><i class="fas fa-money-bill-wave"></i> Мелкие купюры</p>
+                    <p><i class="fas fa-passport"></i> Копии документов</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2026 Istanbul Guide. Все права защищены.</p>
+                <p>Информация актуальна на февраль 2026 года. Цены могут меняться.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // Tab switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                btn.classList.add('active');
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Update active nav link
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Scroll to target
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        // Currency converter
+        const rates = {
+            tl: 1,
+            byn: 10.5,
+            eur: 0.0286,
+            usd: 0.0313
+        };
+
+        function convertCurrency(from, value) {
+            let tlValue;
+            if (from === 'tl') tlValue = value;
+            else if (from === 'byn') tlValue = value / rates.byn;
+            else if (from === 'eur') tlValue = value / rates.eur;
+            else if (from === 'usd') tlValue = value / rates.usd;
+
+            // Update all fields
+            document.getElementById('tlValue').textContent = tlValue.toFixed(2);
+            document.getElementById('bynValue').textContent = (tlValue * rates.byn).toFixed(2);
+            document.getElementById('eurValue').textContent = (tlValue * rates.eur).toFixed(2);
+            document.getElementById('usdValue').textContent = (tlValue * rates.usd).toFixed(2);
+
+            document.getElementById('tlInput').value = tlValue.toFixed(2);
+            document.getElementById('bynInput').value = (tlValue * rates.byn).toFixed(2);
+            document.getElementById('eurInput').value = (tlValue * rates.eur).toFixed(2);
+            document.getElementById('usdInput').value = (tlValue * rates.usd).toFixed(2);
+        }
+
+        // Initialize converter
+        document.getElementById('convertBtn').addEventListener('click', function() {
+            const amount = parseFloat(document.getElementById('amountInput').value) || 100;
+            convertCurrency('tl', amount);
+        });
+
+        // Add input event listeners for currency inputs
+        document.getElementById('tlInput').addEventListener('input', function() {
+            convertCurrency('tl', parseFloat(this.value) || 0);
+        });
+
+        document.getElementById('bynInput').addEventListener('input', function() {
+            convertCurrency('byn', parseFloat(this.value) || 0);
+        });
+
+        document.getElementById('eurInput').addEventListener('input', function() {
+            convertCurrency('eur', parseFloat(this.value) || 0);
+        });
+
+        document.getElementById('usdInput').addEventListener('input', function() {
+            convertCurrency('usd', parseFloat(this.value) || 0);
+        });
+
+        // Show all days
+        document.getElementById('showAllDays').addEventListener('click', function() {
+            const days = ['4', '5', '6', '7'];
+            const dayTitles = [
+                'День 4: Азиатская сторона',
+                'День 5: Фатих и стены Константинополя',
+                'День 6: Свободный день / Круиз по Босфору',
+                'День 7: Отъезд'
+            ];
+            
+            const dayContents = [
+                `Паром до Кадыкёя, исследование азиатской стороны, паром в Каракёй или Ускюдар.`,
+                `Мечеть Фатих, монастырь Хора (проверить открытие), стены Константинополя, район Вефа.`,
+                `Длинный круиз до Анадолу Кавагы или шопинг, прощальный ужин.`,
+                `Трансфер в аэропорт: T1 → F1 → автобус Havabus. Вылет в 15:50.`
+            ];
+            
+            const itineraryTab = document.getElementById('itinerary');
+            
+            days.forEach((dayNum, index) => {
+                const dayCard = document.createElement('div');
+                dayCard.className = 'card';
+                dayCard.id = `day${parseInt(dayNum) + 3}`;
+                
+                dayCard.innerHTML = `
+                    <div class="card-header">
+                        <div>
+                            <h2>${dayTitles[index]}</h2>
+                            <p class="text-primary">${index === 3 ? 'Возвращение домой' : 'Исследование города'}</p>
+                        </div>
+                        <div class="day-badge">${parseInt(dayNum) + 3}</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time">
+                                <i class="fas fa-ship"></i> Основные активности
+                            </div>
+                            <p>${dayContents[index]}</p>
+                            <div class="tag ${index === 0 ? 'transport-tag' : index === 3 ? 'price-tag' : 'food-tag'}">
+                                <i class="fas fa-${index === 0 ? 'ship' : index === 3 ? 'plane' : 'camera'}"></i>
+                                ${index === 0 ? 'Паромы' : index === 3 ? 'Трансфер' : 'Достопримечательности'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                itineraryTab.insertBefore(dayCard, itineraryTab.lastElementChild);
+            });
+            
+            this.style.display = 'none';
+        });
+
+        // Initialize with default conversion
+        convertCurrency('tl', 100);
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'linear-gradient(135deg, rgba(26, 32, 44, 0.98) 0%, rgba(45, 55, 72, 0.98) 100%)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, rgba(26, 32, 44, 0.95) 0%, rgba(45, 55, 72, 0.95) 100%)';
+            }
+        });
+    </script>
+</body>
+</html>
